@@ -74,7 +74,7 @@
   },
   "services": {
     "eyebrow": "Service We Offer",
-    "heading": "Choose How You Want Us to Support You",
+    "heading": "Choose the Best Service for You",
     "description": "Explore our service plans and find the right level of support to start, and grow your e-commerce business.",
     "recommended": "RECOMMENDED",
     "mostPopular": "MOST POPULAR",
@@ -204,8 +204,8 @@
     "whatsapp": "Chat on WhatsApp",
     "mapTitle": "Bizavinue location on Google Maps",
     "emailSubject": "Enquiry about Bizavinue services",
-    "emailBody": "Hi Bizavinue,\\n\\nI'm interested in your e-commerce management services.\\n\\nAnd I want to Grow my e-Commerce Business.\\n\\nI'd like to discuss my business requirements and understand how we can get started.\\n\\nThank you.",
-    "whatsappMessage": "Hey Bizavinue, I want to grow business online!"
+    "emailBody": "Hi Bizavinue,\n\nI'm interested in your e-commerce management services.\nAnd I want to Grow my E-Commerce Business.\n\nI'd like to discuss my business requirements and understand how we can get started.\n\nThank you.",
+    "whatsappMessage": "Hey Bizavinue, I'm Interested in your E-Commerce Service & I want to grow My Online Business!"
   },
   "footer": {
     "description": "Helping sellers start and manage their online business across Meesho, Flipkart and Amazon.",

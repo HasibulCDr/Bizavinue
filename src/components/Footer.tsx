@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUp, Instagram } from 'lucide-react';
+import { ArrowUp, Facebook, Instagram } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { ProfileData } from '../types';
 
@@ -75,7 +75,15 @@ export const Footer: React.FC<FooterProps> = ({ profile }) => {
             >
               <Instagram className="w-4 h-4" />
             </a>
-
+            <a
+              href="https://www.facebook.com/share/1G694Emmw3/"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Facebook"
+              className="w-10 h-10 rounded-full bg-[#F7F9F7] border border-neutral-200/80 flex items-center justify-center text-[#5B5B5B] hover:text-[#1E1E1E] hover:border-[#8FA98B] hover:bg-[#E7EFE6]/50 transition-colors"
+            >
+              <Facebook className="w-4 h-4" />
+            </a>
           </div>
         </div>
 
