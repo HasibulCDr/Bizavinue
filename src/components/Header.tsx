@@ -1,13 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, ArrowUpRight, SlidersHorizontal } from 'lucide-react';
-import { ProfileData } from '../types';
+import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import { LanguageSelector } from './LanguageSelector';
 
-interface HeaderProps {
-  profile: ProfileData;
-  onOpenCustomizer: () => void;
-}
-
-export const Header: React.FC<HeaderProps> = ({ profile, onOpenCustomizer }) => {
+export const Header: React.FC = () => {
+  const { t } = useTranslation();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -20,11 +17,11 @@ export const Header: React.FC<HeaderProps> = ({ profile, onOpenCustomizer }) => 
   }, []);
 
   const navLinks = [
-    { name: 'Home', href: '#home' },
-    { name: 'Work', href: '#work' },
-    { name: 'Process', href: '#process' },
-    { name: 'Services', href: '#services' },
-    { name: 'Contact', href: '#contact' },
+    { name: t('header.home'), id: 'home', href: '#home' },
+    { name: t('header.work'), id: 'work', href: '#work' },
+    { name: t('header.process'), id: 'process', href: '#process' },
+    { name: t('header.services'), id: 'services', href: '#services' },
+    { name: t('header.contact'), id: 'contact', href: '#contact' },
   ];
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
@@ -61,8 +58,8 @@ export const Header: React.FC<HeaderProps> = ({ profile, onOpenCustomizer }) => 
         <nav id="desktop-nav" className="hidden md:flex items-center gap-8">
           {navLinks.map((link) => (
             <a
-              key={link.name}
-              id={`nav-${link.name.toLowerCase()}`}
+              key={link.id}
+              id={`nav-${link.id}`}
               href={link.href}
               onClick={(e) => handleNavClick(e, link.href)}
               className="text-sm font-medium text-[#5B5B5B] hover:text-[#1E1E1E] transition-colors relative py-1"
@@ -74,17 +71,7 @@ export const Header: React.FC<HeaderProps> = ({ profile, onOpenCustomizer }) => 
 
         {/* Right Actions */}
         <div className="hidden sm:flex items-center gap-3">
-          {/* Quick placeholder customizer toggle */}
-          <button
-            id="customize-info-btn"
-            onClick={onOpenCustomizer}
-            title="Customize your name & portfolio details"
-            className="px-3 py-1.5 text-xs font-medium text-[#5B5B5B] hover:text-[#1E1E1E] bg-white border border-neutral-200/80 rounded-full flex items-center gap-1.5 transition-colors shadow-xs"
-          >
-            <SlidersHorizontal className="w-3.5 h-3.5 text-[#8FA98B]" />
-            <span>Edit Info</span>
-          </button>
-
+          <LanguageSelector />
           {/* Primary CTA */}
           <a
             id="header-contact-btn"
@@ -92,7 +79,7 @@ export const Header: React.FC<HeaderProps> = ({ profile, onOpenCustomizer }) => 
             onClick={(e) => handleNavClick(e, '#contact')}
             className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-[#8FA98B] hover:bg-[#789474] transition-all duration-200 shadow-xs hover:shadow-md"
           >
-            <span>Let's Talk</span>
+            <span>{t('header.talk')}</span>
             <ArrowUpRight className="w-4 h-4" />
           </a>
         </div>
@@ -103,7 +90,9 @@ export const Header: React.FC<HeaderProps> = ({ profile, onOpenCustomizer }) => 
             id="mobile-menu-toggle"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="p-2 rounded-lg text-[#1E1E1E] hover:bg-[#E7EFE6] transition-colors"
-            aria-label="Toggle Menu"
+            aria-label={t('header.toggleMenu')}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-drawer"
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -116,9 +105,13 @@ export const Header: React.FC<HeaderProps> = ({ profile, onOpenCustomizer }) => 
           id="mobile-drawer"
           className="sm:hidden bg-white/98 border-b border-[#E7EFE6] px-6 py-5 shadow-lg flex flex-col gap-4 animate-in slide-in-from-top-2 duration-200"
         >
+          <div className="flex items-center justify-between gap-4 border-b border-neutral-100 pb-4">
+            <span className="text-sm font-medium text-[#5B5B5B]">{t('header.languageLabel')}</span>
+            <LanguageSelector compact />
+          </div>
           {navLinks.map((link) => (
             <a
-              key={link.name}
+              key={link.id}
               href={link.href}
               onClick={(e) => handleNavClick(e, link.href)}
               className="text-base font-medium text-[#1E1E1E] py-2 border-b border-neutral-100 last:border-0"
@@ -127,22 +120,12 @@ export const Header: React.FC<HeaderProps> = ({ profile, onOpenCustomizer }) => 
             </a>
           ))}
           <div className="flex flex-col gap-2 pt-2">
-            <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                onOpenCustomizer();
-              }}
-              className="w-full py-2.5 px-4 text-sm font-medium text-[#1E1E1E] bg-[#E7EFE6]/60 rounded-full flex items-center justify-center gap-2"
-            >
-              <SlidersHorizontal className="w-4 h-4 text-[#8FA98B]" />
-              <span>Customize Info Placeholder</span>
-            </button>
             <a
               href="#contact"
               onClick={(e) => handleNavClick(e, '#contact')}
               className="w-full text-center py-2.5 px-4 rounded-full text-sm font-semibold text-white bg-[#8FA98B]"
             >
-              Let's Talk
+              {t('header.talk')}
             </a>
           </div>
         </div>

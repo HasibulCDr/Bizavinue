@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { Play, Clock, TrendingUp, ArrowUpRight, Film, Filter } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { PortfolioItem, VideoCategory } from '../types';
 
 interface PortfolioGalleryProps {
@@ -7,12 +8,13 @@ interface PortfolioGalleryProps {
   onSelectProject: (project: PortfolioItem) => void;
 }
 
-const CATEGORIES: VideoCategory[] = ['All', 'YouTube', 'Shorts & Reels', 'Brand & Ads', 'Podcast', 'Messho', 'Flipkart'];
+const CATEGORIES: VideoCategory[] = ['All', 'YouTube', 'Shorts & Reels', 'Brand & Ads', 'Podcast', 'Meesho', 'Flipkart'];
 
 export const PortfolioGallery: React.FC<PortfolioGalleryProps> = ({
   projects,
   onSelectProject,
 }) => {
+  const { t } = useTranslation();
   const [selectedCategory, setSelectedCategory] = useState<VideoCategory>('All');
 
   const filteredProjects = useMemo(() => {
@@ -28,13 +30,13 @@ export const PortfolioGallery: React.FC<PortfolioGalleryProps> = ({
         <div className="text-center max-w-2xl mx-auto mb-10">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E7EFE6] text-xs font-semibold text-[#40563E] mb-3">
             <Film className="w-3.5 h-3.5 text-[#8FA98B]" />
-            <span>Proof of Work</span>
+            <span>{t('gallery.eyebrow')}</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-[#1E1E1E] tracking-tight">
-            All My Work
+            {t('gallery.heading')}
           </h2>
           <p className="text-base text-[#5B5B5B] mt-2 leading-relaxed">
-            Browse through YouTube longform breakdowns, vertical shorts, high-conversion commercial ads, and studio podcasts.
+            {t('gallery.description')}
           </p>
         </div>
 
@@ -57,7 +59,7 @@ export const PortfolioGallery: React.FC<PortfolioGalleryProps> = ({
                     : 'bg-white text-[#5B5B5B] hover:text-[#1E1E1E] hover:bg-[#E7EFE6]/60 border border-neutral-200/80'
                 }`}
               >
-                <span>{category}</span>
+                <span>{t(`gallery.categories.${category}`)}</span>
                 <span
                   className={`text-xs px-1.5 py-0.2 rounded-full ${
                     isActive ? 'bg-white/25 text-white' : 'bg-neutral-100 text-[#5B5B5B]'
@@ -72,11 +74,22 @@ export const PortfolioGallery: React.FC<PortfolioGalleryProps> = ({
 
         {/* Grid of Portfolio Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredProjects.map((project, idx) => (
+          {filteredProjects.map((project, idx) => {
+            const projectKey = `work.projects.${project.id}`;
+            const localizedProject = {
+              ...project,
+              title: t(`${projectKey}.title`),
+              views: project.views ? t(`${projectKey}.views`) : project.views,
+              clientName: t(`${projectKey}.client`),
+              description: t(`${projectKey}.description`),
+              tags: project.tags.map((_, tagIndex) => t(`${projectKey}.tags.${tagIndex}`)),
+            };
+
+            return (
             <div
               key={project.id}
               id={`portfolio-card-${project.id}`}
-              onClick={() => onSelectProject(project)}
+              onClick={() => onSelectProject(localizedProject)}
               className="group cursor-pointer bg-white rounded-2xl overflow-hidden border border-neutral-200/80 hover:border-[#8FA98B]/60 transition-all duration-300 shadow-2xs hover:shadow-md flex flex-col"
             >
               {/* Thumbnail */}
@@ -87,7 +100,7 @@ export const PortfolioGallery: React.FC<PortfolioGalleryProps> = ({
               >
                 <img
                   src={project.thumbnailUrl}
-                  alt={project.title}
+                  alt={localizedProject.title}
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   loading="lazy"
                 />
@@ -110,14 +123,14 @@ export const PortfolioGallery: React.FC<PortfolioGalleryProps> = ({
 
                 {/* Category Pill */}
                 <div className="absolute top-2.5 left-2.5 bg-[#E7EFE6] text-[#40563E] text-[11px] font-bold px-2.5 py-0.5 rounded-full shadow-2xs">
-                  {project.category}
+                  {t(`gallery.categories.${project.category}`)}
                 </div>
 
                 {/* Metric Pill */}
                 {project.views && (
                   <div className="absolute top-2.5 right-2.5 bg-white/90 backdrop-blur-xs text-[#1E1E1E] text-[11px] font-bold px-2 py-0.5 rounded-full shadow-2xs flex items-center gap-1">
                     <TrendingUp className="w-3 h-3 text-[#8FA98B]" />
-                    <span>{project.views}</span>
+                    <span>{localizedProject.views}</span>
                   </div>
                 )}
               </div>
@@ -126,28 +139,29 @@ export const PortfolioGallery: React.FC<PortfolioGalleryProps> = ({
               <div className="p-5 flex-1 flex flex-col justify-between">
                 <div>
                   <div className="text-xs font-semibold text-[#8FA98B] mb-1">
-                    {project.clientName}
+                    {localizedProject.clientName}
                   </div>
                   <h3 className="text-base font-bold text-[#1E1E1E] group-hover:text-[#8FA98B] transition-colors leading-snug line-clamp-2">
-                    {project.title}
+                    {localizedProject.title}
                   </h3>
                   <p className="text-xs text-[#5B5B5B] mt-1.5 line-clamp-2 leading-relaxed">
-                    {project.description}
+                    {localizedProject.description}
                   </p>
                 </div>
 
                 <div className="mt-4 pt-3 border-t border-neutral-100 flex items-center justify-between text-xs">
                   <span className="text-[11px] text-[#5B5B5B] bg-[#F7F9F7] px-2 py-0.5 rounded border border-neutral-200/60">
-                    {project.tags[0] || 'High Retention'}
+                    {localizedProject.tags[0] || t('gallery.highRetention')}
                   </span>
                   <span className="font-semibold text-[#8FA98B] flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
-                    <span>Watch</span>
+                    <span>{t('gallery.watch')}</span>
                     <ArrowUpRight className="w-3 h-3" />
                   </span>
                 </div>
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
 
       </div>

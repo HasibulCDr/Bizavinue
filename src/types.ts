@@ -4,7 +4,7 @@ export type VideoCategory =
   | 'Shorts & Reels'
   | 'Brand & Ads'
   | 'Podcast'
-  | 'Messho'
+  | 'Meesho'
   | 'Flipkart';
 
 export interface PortfolioItem {

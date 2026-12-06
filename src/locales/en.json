@@ -1,0 +1,236 @@
+{
+  "metadata": {
+    "title": "Bizavinue | E-commerce Management Agency",
+    "description": "We help new and existing sellers across West Bengal, handle the work behind selling on Meesho, Flipkart, and Amazon.",
+    "ogTitle": "E-Commerce Seller Management",
+    "ogDescription": "A clean, modern single-page portfolio website for a freelance video editor showcasing featured works, services, editing workflow, and direct contact options in sage green aesthetic."
+  },
+  "header": {
+    "home": "Home",
+    "work": "Work",
+    "process": "Process",
+    "services": "Services",
+    "contact": "Contact",
+    "talk": "Let's Talk",
+    "languageLabel": "Language",
+    "chooseLanguage": "Choose language",
+    "languageOptions": "Language options",
+    "toggleMenu": "Toggle menu"
+  },
+  "hero": {
+    "eyebrow": "👋 Trusted by 10+ Online Sellers",
+    "headlineStart": "Your Online Business",
+    "headlineEnd": "Deserve the Right Support.",
+    "description": "We help new and existing sellers across West Bengal, handle the work behind selling on Meesho, Flipkart, and Amazon.",
+    "marketplacePlatforms": "Marketplace platforms",
+    "viewWork": "View My Work",
+    "talk": "Let's talk",
+    "firstListing": "First listing under 1 hour of Account Opening",
+    "start": "Let's Start",
+    "reviews": "3193 Reviews",
+    "newOrders": "New Orders",
+    "productName": "Girls Regular Frok - ₹349",
+    "dashboardAlt": "Modern green seller dashboard"
+  },
+  "work": {
+    "eyebrow": "Our Work In Practice",
+    "heading": "The work Behind The Result",
+    "description": "A selection of marketplace listings, account dashboards and performance reports that demonstrate the work we do.",
+    "resultLink": "Open",
+    "projects": {
+      "feat-1": {
+        "title": "Peak Performance in a Single Month",
+        "category": "Meesho",
+        "views": "₹3.28L sales",
+        "client": "Seller Panel Preview",
+        "description": "This account gets 13.56L views in a single month, 82,880 clicks and 989 orders, generating ₹3,28,407 in sales with 5.8% return rate.",
+        "tags": ["13.56L views", "₹3,28,407 Total sales", "73% conversion Rate"]
+      },
+      "feat-2": {
+        "title": "Performance At first Week of Launching",
+        "category": "Meesho",
+        "views": "40.5% conversion",
+        "client": "Seller Panel Preview",
+        "description": "During its first week, this Meesho account recorded 44,496 views, 2,516 clicks and 18 orders, generating ₹6,030 in sales with 0% return rate.",
+        "tags": ["44,496 views", "40.5% conversion rate", "6,030 Total sales"]
+      },
+      "feat-3": {
+        "title": "Top Listed Products at a Glance",
+        "category": "Meesho",
+        "views": "5.0 rating",
+        "client": "Top Performing Listing",
+        "description": "Top kidswear listings on Meesho, 'featuring girls dresses', 'boys outfits' and 'party frocks', with displayed product ratings ranging from 4.3 to 5.0.",
+        "tags": ["4.3–5.0 Ratings", "Keyword-Rich Titles", "Optimized Listing"]
+      },
+      "feat-4": {
+        "title": "Most Return in few Conversion Rate",
+        "category": "Flipkart",
+        "views": "₹5.25L sales",
+        "client": "Flipkart Dashboard",
+        "description": "Flipkart traffic report showing 75.4K impressions, that solds 1.9K units, gets ₹5.25L in gross sales with a lower 2.52% conversion rate.",
+        "tags": ["1.9k units sold", "₹5.25L total sales", "Most return in lower conversion"]
+      }
+    }
+  },
+  "services": {
+    "eyebrow": "Service We Offer",
+    "heading": "Choose How You Want Us to Support You",
+    "description": "Explore our service plans and find the right level of support to start, and grow your e-commerce business.",
+    "recommended": "RECOMMENDED",
+    "mostPopular": "MOST POPULAR",
+    "firstMonth": "for first month",
+    "included": "WHAT'S INCLUDED",
+    "inclusionsToBeAdded": "Inclusions to be added",
+    "getStarted": "Get started with the {{plan}} plan",
+    "grow": "Let's Grow",
+    "plans": {
+      "serv-1": {
+        "title": "Starter",
+        "detail": "Signle Seller Account",
+        "features": [
+          "Account Open & Manage",
+          "Listing & Optimization",
+          "Ads Campaign Optimization",
+          "Product Suggetion",
+          "Free Photoshot",
+          "24/7 Priority Support",
+          "Monthly Performance Review",
+          "Quarterly Reconciliation"
+        ]
+      },
+      "serv-2": {
+        "title": "Pro",
+        "detail": "Package scope to be confirmed",
+        "features": [
+          "Everything in Starter",
+          "Advance Catalog Optimization",
+          "Ongoing Product Listing Updates",
+          "Regular Ads Campaign",
+          "Order & Return Monitoring",
+          "Marketplace Issue Checks",
+          "Reconcilation in Every 2 month"
+        ]
+      },
+      "serv-3": {
+        "title": "Elite",
+        "detail": "Package scope to be confirmed",
+        "features": [
+          "Everything in Pro",
+          "Ongoing Listing Maintenance",
+          "Detailed Ads Campaign",
+          "Account Health Monitoring",
+          "Monthly Payment Reconciliation",
+          "Detailed Account & Sales Reporting"
+        ]
+      }
+    }
+  },
+  "process": {
+    "eyebrow": "How it Works?",
+    "heading": "Here's How We Get Started",
+    "description": "4 clear steps to get your E-Commerce business started and keep it running.",
+    "stepLabel": "Step-{{number}}",
+    "steps": [
+      {
+        "title": "Understand Your Business",
+        "subtitle": "goals, products & Marketplace planning",
+        "description": "Before getting started, we take time to understand what you sell, where you want to sell, and what you want to achieve.",
+        "deliverable": "A clear understanding of your business, help us take the right next step"
+      },
+      {
+        "title": "GST & Account Setup",
+        "subtitle": "Business registration & account opening",
+        "description": "Registering your GST application, and set up your seller accounts on Meesho, Flipkart and Amazon with the required business details.",
+        "deliverable": "Your business registration and seller accounts prepared for the next stage."
+      },
+      {
+        "title": "List & Optimize Products",
+        "subtitle": "PRODUCT CATALOGUE & LISTING OPTIMISATION",
+        "description": "Once your seller accounts are ready, I create product listings with clear titles, descriptions, images and relevant detailsand also optimise listings.",
+        "deliverable": "Your products listed accurately and optimized, also prepared for marketplace launch."
+      },
+      {
+        "title": "Manage & Report",
+        "subtitle": "Account Monitoring and Monthly Reporting",
+        "description": "I monitor your seller accounts, track orders and returns, check for issues that need attention, and match marketplace payments with your sales records each month.",
+        "deliverable": "Regular account checks and a clear monthly view of your sales, returns and payments."
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "Good to Know",
+    "heading": "Questions Before Getting Started",
+    "description": "A few things you should know about working with Us.",
+    "questions": [
+      {
+        "question": "Can I work with Bizavinue?",
+        "answer": "If you're planning to start selling online or already have a seller account, we can help you set up, manage and improve your marketplace operations."
+      },
+      {
+        "question": "Which marketplaces do you support?",
+        "answer": "We currently provide seller account and management support for Meesho, Flipkart and Amazon."
+      },
+      {
+        "question": "Can you help me if I don't have a seller account yet?",
+        "answer": "Yes. We can guide you through the initial requirements, account opening and setup process before your products go live."
+      },
+      {
+        "question": "Do I need GST registration to start selling?",
+        "answer": "GST requirements depend on your products, business situation and marketplace rules. I'll first understand your requirements and help you identify the applicable registration process."
+      },
+      {
+        "question": "What services are included in your packages?",
+        "answer": "Packages can include account opening and management, product listing, catalog optimisation, ads campaign optimisation, product suggestions, performance reviews and reconciliation. Check each plan for its exact inclusions."
+      }
+    ],
+    "stillQuestions": "Still Have Questions?",
+    "specificHelp": "Have a specific requirement or need help choosing a plan? Get in touch and let's discuss your business.",
+    "talk": "Talk to Us"
+  },
+  "contact": {
+    "eyebrow": "Start Conversation",
+    "heading": "Let's Grow Your Business",
+    "description": "Whether you're setting up your first seller account or need help managing an existing one, tell us what you have in mind. We'll discuss the right next step for your business.",
+    "getInTouch": "Get In Touch",
+    "startConversation": "Start a Conversation",
+    "officialEmail": "Official Email",
+    "emailUs": "Email us",
+    "location": "Location",
+    "prioritySupport": "Priority Support",
+    "available247": "24/7 Available",
+    "firstListing": "First Listing",
+    "listingTime": "Under 1 hour after Account Opening",
+    "call": "Call Bizavinue",
+    "whatsapp": "Chat on WhatsApp",
+    "mapTitle": "Bizavinue location on Google Maps",
+    "emailSubject": "Enquiry about Bizavinue services",
+    "emailBody": "Hi Bizavinue,\\n\\nI'm interested in your e-commerce management services.\\n\\nAnd I want to Grow my e-Commerce Business.\\n\\nI'd like to discuss my business requirements and understand how we can get started.\\n\\nThank you.",
+    "whatsappMessage": "Hey Bizavinue, I want to grow business online!"
+  },
+  "footer": {
+    "description": "Helping sellers start and manage their online business across Meesho, Flipkart and Amazon.",
+    "copyright": "All rights reserved.",
+    "businessDescription": "E-Commerce Seller Management",
+    "backToTop": "Back to top"
+  },
+  "videoModal": {
+    "close": "Close modal",
+    "resultLink": "Open"
+  },
+  "gallery": {
+    "eyebrow": "Proof of Work",
+    "heading": "All My Work",
+    "description": "Browse through YouTube longform breakdowns, vertical shorts, high-conversion commercial ads, and studio podcasts.",
+    "watch": "Watch",
+    "categories": {
+      "All": "All",
+      "YouTube": "YouTube",
+      "Shorts & Reels": "Shorts & Reels",
+      "Brand & Ads": "Brand & Ads",
+      "Podcast": "Podcast",
+      "Meesho": "Meesho",
+      "Flipkart": "Flipkart"
+    },
+    "highRetention": "High Retention"
+  }
+}

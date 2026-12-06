@@ -1,5 +1,6 @@
 import React from 'react';
 import { Mail, PhoneCall, MapPin, Calendar, Clock, Sparkles } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { ProfileData } from '../types';
 
 interface ContactSectionProps {
@@ -7,22 +8,16 @@ interface ContactSectionProps {
 }
 
 export const ContactSection: React.FC<ContactSectionProps> = ({ profile }) => {
+  const { t } = useTranslation();
   const email = 'businessavenuofficial@gmail.com'
-  const subject = 'Enquiry about Bizavinue services';
-  const body = `Hi Bizavinue,
-
-I'm interested in your e-commerce management services.
-
-And I want to Grow my e-Commerce Business.
-
-I'd like to discuss my business requirements and understand how we can get started.
-
-Thank you.`;
   const gmailUrl = `https://mail.google.com/mail/u/0/?${new URLSearchParams({
     to: email,
-    su: subject,
-    body,
+    su: t('contact.emailSubject'),
+    body: t('contact.emailBody'),
     tf: 'cm',
+  }).toString()}`;
+  const whatsappUrl = `https://wa.me/8100419134?${new URLSearchParams({
+    text: t('contact.whatsappMessage'),
   }).toString()}`;
 
   return (
@@ -33,13 +28,13 @@ Thank you.`;
         <div className="text-center max-w-2xl mx-auto mb-14">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E7EFE6] text-xs font-semibold text-[#40563E] mb-3">
             <Sparkles className="w-3.5 h-3.5 text-[#8FA98B]" />
-            <span>Start Conversation</span>
+            <span>{t('contact.eyebrow')}</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-[#1E1E1E] tracking-tight">
-            Let's Grow Your Business
+            {t('contact.heading')}
           </h2>
           <p className="text-base text-[#5B5B5B] mt-2 leading-relaxed">
-            Whether you're setting up your first seller account or need help managing an existing one, tell us what you have in mind. We'll discuss the right next step for your business.
+            {t('contact.description')}
           </p>
         </div>
 
@@ -49,10 +44,10 @@ Thank you.`;
           <div className="lg:col-span-6 flex flex-col justify-between bg-white p-8 sm:p-10 rounded-3xl border border-neutral-200/80 shadow-xs">
             <div>
               <div className="text-xs font-bold text-[#8FA98B] uppercase tracking-wider mb-2">
-                Get In Touch
+                {t('contact.getInTouch')}
               </div>
               <h3 className="text-2xl font-bold text-[#1E1E1E] mb-6">
-                Start a Conversation
+                {t('contact.startConversation')}
               </h3>
 
               {/* Info Cards Grid */}
@@ -64,7 +59,7 @@ Thank you.`;
                       <Mail className="w-5 h-5 text-[#8FA98B]" />
                     </div>
                     <div className="min-w-0">
-                      <div className="text-xs text-[#5B5B5B]">Official Email</div>
+                      <div className="text-xs text-[#5B5B5B]">{t('contact.officialEmail')}</div>
                       <div className="text-sm sm:text-base font-bold text-[#1E1E1E] truncate">
                         businessavenuofficial@gmail.com
                       </div>
@@ -77,8 +72,8 @@ Thank you.`;
                     target="_blank"
                     rel="noreferrer"
                     className="p-2.5 rounded-xl bg-white border border-neutral-200 hover:border-[#8FA98B] text-[#5B5B5B] hover:text-[#1E1E1E] transition-colors shrink-0 shadow-2xs"
-                    title="Email us"
-                    aria-label="Email us"
+                    title={t('contact.emailUs')}
+                    aria-label={t('contact.emailUs')}
                   >
                     <Mail className="w-4 h-4" />
                   </a>
@@ -90,7 +85,7 @@ Thank you.`;
                     <MapPin className="w-5 h-5 text-[#8FA98B]" />
                   </div>
                   <div>
-                    <div className="text-xs text-[#5B5B5B]">Location</div>
+                    <div className="text-xs text-[#5B5B5B]">{t('contact.location')}</div>
                     <div className="text-sm font-bold text-[#1E1E1E]">Bankra Kabar Para • West Bengal</div>
                   </div>
                 </div>
@@ -101,10 +96,10 @@ Thank you.`;
                     <Calendar className="w-5 h-5 text-[#8FA98B]" />
                   </div>
                   <div>
-                    <div className="text-xs text-[#40563E] font-medium">Priority Support</div>
+                    <div className="text-xs text-[#40563E] font-medium">{t('contact.prioritySupport')}</div>
                     <div className="text-sm font-bold text-[#1E1E1E] flex items-center gap-2">
                       <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                      24/7 Available
+                      {t('contact.available247')}
                     </div>
                   </div>
                 </div>
@@ -115,8 +110,8 @@ Thank you.`;
                     <Clock className="w-5 h-5 text-[#8FA98B]" />
                   </div>
                   <div>
-                    <div className="text-xs text-[#5B5B5B]">First Listing</div>
-                    <div className="text-sm font-bold text-[#1E1E1E]">Under 1 hour after Account Opening</div>
+                    <div className="text-xs text-[#5B5B5B]">{t('contact.firstListing')}</div>
+                    <div className="text-sm font-bold text-[#1E1E1E]">{t('contact.listingTime')}</div>
                   </div>
                 </div>
               </div>
@@ -130,18 +125,18 @@ Thank you.`;
                 className="flex-1 py-3.5 px-6 rounded-full bg-[#8FA98B] hover:bg-[#789474] text-white text-sm font-semibold transition-all duration-200 shadow-xs flex items-center justify-center gap-2"
               >
                 <PhoneCall className="w-4 h-4" />
-                <span>Call Bizavinue</span>
+                <span>{t('contact.call')}</span>
               </a>
 
               <a
                 id="contact-social-cta"
-                href="https://wa.me/8100419134?text=Hey%20Bizavinue,%20I%20want%20to%20grow%20business%20online!"
+                href={whatsappUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="flex-1 py-3.5 px-6 rounded-full bg-white hover:bg-[#03990d] border border-neutral-200 text-black hover:text-white text-sm font-semibold transition-all duration-200 shadow-2xs flex items-center justify-center gap-2"
               >
                 <img src="/assets/whatsapp-icon.png" alt="" aria-hidden="true" className="w-6 h-6" />
-                <span>Chat on WhatsApp</span>
+                <span>{t('contact.whatsapp')}</span>
               </a>
             </div>
           </div>
@@ -153,7 +148,7 @@ Thank you.`;
               className="relative h-full min-h-[380px] rounded-3xl overflow-hidden bg-neutral-100 border border-neutral-200/80 shadow-xs"
             >
               <iframe
-                title="Bizavinue location on Google Maps"
+                title={t('contact.mapTitle')}
                 src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d801.1600366536128!2d88.27428379423783!3d22.609519813451925!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a02798e894259fb%3A0x7dd8dcbf76aa47b!2sBizavinue!5e1!3m2!1sen!2sin!4v1796565821424!5m2!1sen!2sin"
                 className="absolute inset-0 h-full w-full border-0"
                 allowFullScreen

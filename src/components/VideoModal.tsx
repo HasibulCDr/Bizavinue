@@ -1,5 +1,6 @@
 import React from 'react';
 import { X, ArrowDown, TrendingUp } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { PortfolioItem } from '../types';
 
 interface VideoModalProps {
@@ -9,6 +10,8 @@ interface VideoModalProps {
 }
 
 export const VideoModal: React.FC<VideoModalProps> = ({ project, isOpen, onClose }) => {
+  const { t } = useTranslation();
+
   if (!isOpen || !project) return null;
 
   return (
@@ -25,7 +28,7 @@ export const VideoModal: React.FC<VideoModalProps> = ({ project, isOpen, onClose
         <button
           onClick={onClose}
           className="absolute top-3 right-3 z-10 p-1.5 rounded-full bg-white/90 hover:bg-white text-[#5B5B5B] hover:text-[#1E1E1E] shadow-sm transition-colors"
-          aria-label="Close modal"
+          aria-label={t('videoModal.close')}
         >
           <X className="w-5 h-5" />
         </button>
@@ -57,7 +60,7 @@ export const VideoModal: React.FC<VideoModalProps> = ({ project, isOpen, onClose
                 onClick={onClose}
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold bg-[#8FA98B] hover:bg-[#789474] text-white transition-colors shrink-0 shadow-xs"
               >
-                <span>Get Result Like this</span>
+                <span>{t('videoModal.resultLink')}</span>
                 <ArrowDown className="w-3.5 h-3.5" />
               </a>
             )}

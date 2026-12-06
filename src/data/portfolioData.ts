@@ -26,7 +26,7 @@ export const featuredProjects: PortfolioItem[] = [
   {
     id: 'feat-1',
     title: 'Peak Performance in a Single Month',
-    category: 'Messho',
+    category: 'Meesho',
     thumbnailUrl: new URL('./messhoFinal.png', import.meta.url).href,
     youtubeId: 'aqz-KE-bpKQ',
     views: '₹3.28L sales',
@@ -39,7 +39,7 @@ export const featuredProjects: PortfolioItem[] = [
   {
     id: 'feat-2',
     title: 'Performance At first Week of Launching',
-    category: 'Messho',
+    category: 'Meesho',
     thumbnailUrl: new URL('./firstweekperf.png', import.meta.url).href,
     youtubeId: 'aqz-KE-bpKQ',
     views: '40.5% conversion',
@@ -52,7 +52,7 @@ export const featuredProjects: PortfolioItem[] = [
   {
     id: 'feat-3',
     title: 'Top Listed Products at a Glance',
-    category: 'Messho',
+    category: 'Meesho',
     thumbnailUrl: new URL('./ToplistedProduct.png', import.meta.url).href,
     youtubeId: 'aqz-KE-bpKQ',
     views: '5.0 rating',
@@ -64,7 +64,7 @@ export const featuredProjects: PortfolioItem[] = [
   },
   {
     id: 'feat-4',
-    title: 'Naval Ravikant & The Art of Leverage',
+    title: 'Most Return in few Conversion Rate',
     category: 'Flipkart',
     thumbnailUrl: new URL('./Flipkart1.png', import.meta.url).href,
     youtubeId: 'aqz-KE-bpKQ',

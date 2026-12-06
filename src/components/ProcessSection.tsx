@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { MessagesSquare, FileCheck, Tags, ChartNoAxesCombined } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { ProcessStep } from '../types';
 
 interface ProcessSectionProps {
@@ -13,6 +14,7 @@ interface ProgressLayout {
 }
 
 export const ProcessSection: React.FC<ProcessSectionProps> = ({ steps }) => {
+  const { t } = useTranslation();
   const gridRef = useRef<HTMLDivElement>(null);
   const wrapperRefs = useRef<Array<HTMLDivElement | null>>([]);
   const svgRef = useRef<SVGSVGElement>(null);
@@ -218,13 +220,13 @@ export const ProcessSection: React.FC<ProcessSectionProps> = ({ steps }) => {
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-16">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E7EFE6] text-xs font-semibold text-[#40563E] mb-3">
-            <span>How it Works?</span>
+            <span>{t('process.eyebrow')}</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-[#1E1E1E] tracking-tight">
-            Here's How We Get Started
+            {t('process.heading')}
           </h2>
           <p className="text-base text-[#5B5B5B] mt-2">
-            4 clear steps to get your E-Commerce business started and keep it running.
+            {t('process.description')}
           </p>
         </div>
 
@@ -285,7 +287,7 @@ export const ProcessSection: React.FC<ProcessSectionProps> = ({ steps }) => {
                 <div className="flex flex-col">
                   <div className="mb-7 flex items-center justify-between">
                     <span className="text-sm font-bold uppercase tracking-[0.12em] text-[#8FA98B]">
-                      {step.stepNumber}
+                      {t('process.stepLabel', { number: idx + 1 })}
                     </span>
                     <div className="w-10 h-10 rounded-xl bg-white border border-neutral-200/80 flex items-center justify-center shadow-2xs">
                       {getStepIcon(idx)}
@@ -293,21 +295,21 @@ export const ProcessSection: React.FC<ProcessSectionProps> = ({ steps }) => {
                   </div>
 
                   <h3 className="mb-3 text-xl font-bold leading-snug tracking-tight text-[#1E1E1E]">
-                    {step.title}
+                    {t(`process.steps.${idx}.title`)}
                   </h3>
 
                   <div className="mb-4 text-[11px] font-semibold uppercase leading-5 tracking-[0.12em] text-[#8FA98B]">
-                    {step.subtitle}
+                    {t(`process.steps.${idx}.subtitle`)}
                   </div>
 
                   <p className="text-sm leading-7 text-[#5B5B5B]">
-                    {step.description}
+                    {t(`process.steps.${idx}.description`)}
                   </p>
                 </div>
 
                 <div className="mt-auto border-t border-neutral-200/60 pt-5">
                   <span className="block rounded-lg bg-[#E7EFE6] px-3 py-3 text-xs font-medium leading-relaxed text-[#40563E]">
-                    {step.deliverable}
+                    {t(`process.steps.${idx}.deliverable`)}
                   </span>
                 </div>
               </div>

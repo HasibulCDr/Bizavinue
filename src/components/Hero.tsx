@@ -1,13 +1,13 @@
 import React from 'react';
 import { ArrowUpRight, ArrowDown, Clock, Eye, CheckCircle2 } from 'lucide-react';
-import { ProfileData } from '../types';
+import { useTranslation } from 'react-i18next';
 
 interface HeroProps {
-  profile: ProfileData;
   onWatchReel: () => void;
 }
 
-export const Hero: React.FC<HeroProps> = ({ profile, onWatchReel }) => {
+export const Hero: React.FC<HeroProps> = ({ onWatchReel }) => {
+  const { t } = useTranslation();
   const handleScrollToWork = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
     const el = document.querySelector('#work');
@@ -40,7 +40,7 @@ export const Hero: React.FC<HeroProps> = ({ profile, onWatchReel }) => {
               className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E7EFE6] border border-[#8FA98B]/30 text-sm font-semibold text-[#40563E] mb-5 shadow-2xs"
             >
               <span className="w-2 h-2 rounded-full bg-[#8FA98B] animate-pulse"></span>
-              <span>👋 Trusted by 10+ Online Sellers</span>
+              <span>{t('hero.eyebrow')}</span>
             </div>
 
             {/* Main Headline */}
@@ -48,9 +48,9 @@ export const Hero: React.FC<HeroProps> = ({ profile, onWatchReel }) => {
               id="hero-headline"
               className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#1E1E1E] tracking-tight leading-[1.15] mb-6"
             >
-              Your Online Business{' '}
+              {t('hero.headlineStart')}{' '}
               <span className="text-[#8FA98B] relative inline-block">
-                Deserve the Right Support.
+                {t('hero.headlineEnd')}
                 <svg
                   className="absolute -bottom-1.5 left-0 w-full text-[#8FA98B]/30"
                   viewBox="0 0 250 12"
@@ -72,14 +72,14 @@ export const Hero: React.FC<HeroProps> = ({ profile, onWatchReel }) => {
               id="hero-subtext"
               className="text-lg sm:text-xl text-[#5B5B5B] leading-relaxed max-w-2xl mb-6 font-normal"
             >
-              We help new and existing sellers across West Bengal, handle the work behind selling on Meesho, Flipkart, and Amazon.
+              {t('hero.description')}
             </p>
 
             <div
               id="hero-trust-strip"
               className="hero-marketplace-strip"
               role="list"
-              aria-label="Marketplace platforms"
+              aria-label={t('hero.marketplacePlatforms')}
             >
               {[
                 { id: 'meesho', name: 'Meesho', logo: '/assets/meeshoLogo.svg' },
@@ -111,7 +111,7 @@ export const Hero: React.FC<HeroProps> = ({ profile, onWatchReel }) => {
                 onClick={handleScrollToWork}
                 className="w-full sm:w-auto px-7 py-3.5 rounded-full bg-[#8FA98B] hover:bg-[#789474] text-white text-base font-semibold transition-all duration-200 shadow-sm hover:shadow-md flex items-center justify-center gap-2 group"
               >
-                <span>View My Work</span>
+                <span>{t('hero.viewWork')}</span>
                 <ArrowDown className="w-4 h-4 transition-transform group-hover:translate-y-0.5" />
               </a>
 
@@ -122,7 +122,7 @@ export const Hero: React.FC<HeroProps> = ({ profile, onWatchReel }) => {
                 className="w-full sm:w-auto px-6 py-3.5 rounded-full bg-white hover:bg-[#E7EFE6]/50 border border-neutral-200 text-[#1E1E1E] text-base font-medium transition-all duration-200 shadow-2xs hover:shadow-xs flex items-center justify-center gap-2.5 group"
               >
                 <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                <span>Let's talk</span>
+                <span>{t('hero.talk')}</span>
               </a>
             </div>
           </div>
@@ -140,7 +140,7 @@ export const Hero: React.FC<HeroProps> = ({ profile, onWatchReel }) => {
               >
                 <img
                   src={'/assets/Modern Green Seller Dashboard.png'}
-                  alt="Modern green seller dashboard"
+                  alt={t('hero.dashboardAlt')}
                   className="w-full h-full object-contain object-center bg-white transition-transform duration-700 hover:scale-[1.02]"
                   loading="eager"
                   referrerPolicy="no-referrer"
@@ -153,14 +153,14 @@ export const Hero: React.FC<HeroProps> = ({ profile, onWatchReel }) => {
                 <div className="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-md px-3.5 py-2.5 rounded-xl border border-white/40 shadow-sm flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                    <span className="text-xs font-semibold text-[#1E1E1E]">First listing under 1 hour of Account Opening</span>
+                    <span className="text-xs font-semibold text-[#1E1E1E]">{t('hero.firstListing')}</span>
                   </div>
                   <button
                     type="button"
                     onClick={handleScrollToContact}
                     className="text-[11px] font-medium text-[#5B5B5B] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8FA98B]"
                   >
-                    Let's Start
+                    {t('hero.start')}
                   </button>
                 </div>
               </div>
@@ -179,7 +179,7 @@ export const Hero: React.FC<HeroProps> = ({ profile, onWatchReel }) => {
                 </div>
                 <div>
                   <div className="text-sm font-bold text-[#1E1E1E]">4.8+</div>
-                  <div className="text-xs text-[#5B5B5B]">3193 Reviews</div>
+                  <div className="text-xs text-[#5B5B5B]">{t('hero.reviews')}</div>
                 </div>
               </div>
 
@@ -196,8 +196,8 @@ export const Hero: React.FC<HeroProps> = ({ profile, onWatchReel }) => {
                   />
                 </div>
                 <div>
-                  <div className="text-sm font-bold text-[#1E1E1E]">New Orders</div>
-                  <div className="text-xs text-[#5B5B5B]">Girls Regular Frok - ₹349</div>
+                  <div className="text-sm font-bold text-[#1E1E1E]">{t('hero.newOrders')}</div>
+                  <div className="text-xs text-[#5B5B5B]">{t('hero.productName')}</div>
                 </div>
               </div>
 

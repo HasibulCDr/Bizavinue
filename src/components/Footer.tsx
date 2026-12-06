@@ -1,5 +1,6 @@
 import React from 'react';
-import { ArrowUp, Instagram, Youtube, Twitter, Linkedin } from 'lucide-react';
+import { ArrowUp, Instagram } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { ProfileData } from '../types';
 
 interface FooterProps {
@@ -7,16 +8,17 @@ interface FooterProps {
 }
 
 export const Footer: React.FC<FooterProps> = ({ profile }) => {
+  const { t } = useTranslation();
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const navLinks = [
-    { name: 'Home', href: '#home' },
-    { name: 'Work', href: '#work' },
-    { name: 'Services', href: '#services' },
-    { name: 'Process', href: '#process' },
-    { name: 'Contact', href: '#contact' },
+    { name: t('header.home'), href: '#home' },
+    { name: t('header.work'), href: '#work' },
+    { name: t('header.services'), href: '#services' },
+    { name: t('header.process'), href: '#process' },
+    { name: t('header.contact'), href: '#contact' },
   ];
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
@@ -44,7 +46,7 @@ export const Footer: React.FC<FooterProps> = ({ profile }) => {
               <span className="w-2 h-2 rounded-full bg-[#8FA98B]"></span>
             </a>
             <p className="text-sm text-[#5B5B5B] max-w-sm">
-              Helping sellers start and manage their online business across Meesho, Flipkart and Amazon.
+              {t('footer.description')}
             </p>
           </div>
 
@@ -65,7 +67,7 @@ export const Footer: React.FC<FooterProps> = ({ profile }) => {
           {/* Social Icons */}
           <div className="flex items-center gap-3">
             <a
-              href={`https://instagram.com/${profile.instagramHandle.replace('@', '')}`}
+              href='https://www.instagram.com/bizavinue?cnvx=dXJ6Z3FpZnZiMGUw'
               target="_blank"
               rel="noreferrer"
               aria-label="Instagram"
@@ -74,51 +76,23 @@ export const Footer: React.FC<FooterProps> = ({ profile }) => {
               <Instagram className="w-4 h-4" />
             </a>
 
-            <a
-              href={`https://${profile.youtubeChannel}`}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="YouTube"
-              className="w-10 h-10 rounded-full bg-[#F7F9F7] border border-neutral-200/80 flex items-center justify-center text-[#5B5B5B] hover:text-[#1E1E1E] hover:border-[#8FA98B] hover:bg-[#E7EFE6]/50 transition-colors"
-            >
-              <Youtube className="w-4 h-4" />
-            </a>
-
-            <a
-              href={`https://x.com/${profile.xHandle.replace('@', '')}`}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="X / Twitter"
-              className="w-10 h-10 rounded-full bg-[#F7F9F7] border border-neutral-200/80 flex items-center justify-center text-[#5B5B5B] hover:text-[#1E1E1E] hover:border-[#8FA98B] hover:bg-[#E7EFE6]/50 transition-colors"
-            >
-              <Twitter className="w-4 h-4" />
-            </a>
-
-            <a
-              href={`https://${profile.linkedinUrl}`}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="LinkedIn"
-              className="w-10 h-10 rounded-full bg-[#F7F9F7] border border-neutral-200/80 flex items-center justify-center text-[#5B5B5B] hover:text-[#1E1E1E] hover:border-[#8FA98B] hover:bg-[#E7EFE6]/50 transition-colors"
-            >
-              <Linkedin className="w-4 h-4" />
-            </a>
           </div>
         </div>
 
         {/* Bottom Row: Copyright & Scroll to top */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#5B5B5B]">
           <div className="flex items-center gap-2">
-            <span>© {new Date().getFullYear()} Bizavinue. All rights reserved.</span>
+            <span>© {new Date().getFullYear()} Bizavinue. {t('footer.copyright')}</span>
             <span>•</span>
-            <span className="text-[#8FA98B] font-medium">E-Commerce Seller Management</span>
+            <span className="text-[#8FA98B] font-medium">{t('footer.businessDescription')}</span>
           </div>
 
           <button
             onClick={scrollToTop}
+            aria-label={t('footer.backToTop')}
             className="flex items-center gap-1.5 font-medium text-[#1E1E1E] hover:text-[#8FA98B] transition-colors"
           >
-            <span>Back to top</span>
+            <span>{t('footer.backToTop')}</span>
             <ArrowUp className="w-3.5 h-3.5" />
           </button>
         </div>

@@ -8,7 +8,6 @@ import { ProcessSection } from './components/ProcessSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { VideoModal } from './components/VideoModal';
-import { EditProfileModal } from './components/EditProfileModal';
 import {
   initialProfileData,
   featuredProjects,
@@ -64,24 +63,11 @@ const getStoredProfile = (): ProfileData => {
   }
 };
 
-const persistProfile = (profile: ProfileData) => {
-  if (typeof window === 'undefined') {
-    return;
-  }
-
-  try {
-    window.localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(profile));
-  } catch (error) {
-    console.error('Failed to save profile', error);
-  }
-};
-
 export default function App() {
-  const [profile, setProfile] = useState<ProfileData>(() => getStoredProfile());
+  const [profile] = useState<ProfileData>(() => getStoredProfile());
 
   const [selectedVideo, setSelectedVideo] = useState<PortfolioItem | null>(null);
   const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
-  const [isCustomizerOpen, setIsCustomizerOpen] = useState(false);
 
   const handleSelectProject = (project: PortfolioItem) => {
     setSelectedVideo(project);
@@ -107,23 +93,14 @@ export default function App() {
     setIsVideoModalOpen(true);
   };
 
-  const handleSaveProfile = (updated: ProfileData) => {
-    setProfile(updated);
-    persistProfile(updated);
-  };
-
   return (
     <div className="min-h-screen flex flex-col bg-[#F7F9F7] text-[#1E1E1E]">
       {/* Top Navigation */}
-      <Header
-        profile={profile}
-        onOpenCustomizer={() => setIsCustomizerOpen(true)}
-      />
+      <Header />
 
       <main className="flex-grow">
         {/* Hero Section */}
         <Hero
-          profile={profile}
           onWatchReel={handlePlayShowreel}
         />
 
@@ -162,13 +139,6 @@ export default function App() {
         onClose={() => setIsVideoModalOpen(false)}
       />
 
-      {/* Info Placeholder Customizer */}
-      <EditProfileModal
-        isOpen={isCustomizerOpen}
-        profile={profile}
-        onClose={() => setIsCustomizerOpen(false)}
-        onSave={handleSaveProfile}
-      />
     </div>
   );
 }
