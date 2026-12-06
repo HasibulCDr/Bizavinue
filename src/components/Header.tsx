@@ -22,8 +22,8 @@ export const Header: React.FC<HeaderProps> = ({ profile, onOpenCustomizer }) => 
   const navLinks = [
     { name: 'Home', href: '#home' },
     { name: 'Work', href: '#work' },
-    { name: 'Services', href: '#services' },
     { name: 'Process', href: '#process' },
+    { name: 'Services', href: '#services' },
     { name: 'Contact', href: '#contact' },
   ];
 
@@ -53,7 +53,7 @@ export const Header: React.FC<HeaderProps> = ({ profile, onOpenCustomizer }) => 
           onClick={(e) => handleNavClick(e, '#home')}
           className="group flex items-center gap-1.5 text-xl font-bold tracking-tight text-[#1E1E1E]"
         >
-          <span>{profile.name}</span>
+          <span>Bizavinue</span>
           <span className="inline-block w-2 h-2 rounded-full bg-[#8FA98B] transition-transform group-hover:scale-125"></span>
         </a>
 

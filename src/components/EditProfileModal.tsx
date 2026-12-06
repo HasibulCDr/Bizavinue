@@ -78,7 +78,7 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
                 value={formData.name}
                 onChange={(e) => handleChange('name', e.target.value)}
                 className="w-full px-3 py-2 text-sm rounded-xl border border-neutral-200 focus:outline-hidden focus:border-[#8FA98B] bg-[#F7F9F7]"
-                placeholder="e.g. Alex Rivers"
+                placeholder="e.g. AC Space"
                 required
               />
             </div>
@@ -241,7 +241,7 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
           </div>
 
           {/* Footer Actions */}
-          <div className="pt-4 border-t border-neutral-100 flex items-center justify-between">
+          <div className="pt-4 border-t border-neutral-100 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <button
               type="button"
               onClick={handleReset}
@@ -251,7 +251,7 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
               <span>Reset Defaults</span>
             </button>
 
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center justify-end gap-2">
               <button
                 type="button"
                 onClick={onClose}

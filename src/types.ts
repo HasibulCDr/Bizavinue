@@ -1,13 +1,18 @@
-export type VideoCategory = 'All' | 'YouTube' | 'Shorts & Reels' | 'Brand & Ads' | 'Podcast';
+export type VideoCategory =
+  | 'All'
+  | 'YouTube'
+  | 'Shorts & Reels'
+  | 'Brand & Ads'
+  | 'Podcast'
+  | 'Messho'
+  | 'Flipkart';
 
 export interface PortfolioItem {
   id: string;
   title: string;
-  category: 'YouTube' | 'Shorts & Reels' | 'Brand & Ads' | 'Podcast';
+  category: Exclude<VideoCategory, 'All'>;
   thumbnailUrl: string;
-  videoUrl: string; // YouTube embed or watch link
   youtubeId?: string;
-  duration: string;
   views?: string;
   retention?: string;
   clientName: string;
@@ -20,9 +25,12 @@ export interface PortfolioItem {
 export interface ServiceItem {
   id: string;
   title: string;
-  description: string;
-  deliverables: string[];
-  iconName: string;
+  descriptor: string;
+  price: string;
+  originalPrice?: string;
+  detail: string;
+  features: string[];
+  featureNote?: string;
 }
 
 export interface TestimonialItem {

@@ -40,11 +40,11 @@ export const Footer: React.FC<FooterProps> = ({ profile }) => {
               onClick={(e) => handleNavClick(e, '#home')}
               className="flex items-center gap-1.5 text-xl font-bold tracking-tight text-[#1E1E1E] mb-2"
             >
-              <span>{profile.name}</span>
+              <span>Bizavinue</span>
               <span className="w-2 h-2 rounded-full bg-[#8FA98B]"></span>
             </a>
             <p className="text-sm text-[#5B5B5B] max-w-sm">
-              Editing videos that get watched, shared, and remembered.
+              Helping sellers start and manage their online business across Meesho, Flipkart and Amazon.
             </p>
           </div>
 
@@ -109,9 +109,9 @@ export const Footer: React.FC<FooterProps> = ({ profile }) => {
         {/* Bottom Row: Copyright & Scroll to top */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#5B5B5B]">
           <div className="flex items-center gap-2">
-            <span>© {new Date().getFullYear()} {profile.name}. All rights reserved.</span>
+            <span>© {new Date().getFullYear()} Bizavinue. All rights reserved.</span>
             <span>•</span>
-            <span className="text-[#8FA98B] font-medium">Video Editor Portfolio</span>
+            <span className="text-[#8FA98B] font-medium">E-Commerce Seller Management</span>
           </div>
 
           <button

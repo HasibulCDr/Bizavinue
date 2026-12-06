@@ -7,7 +7,7 @@ interface PortfolioGalleryProps {
   onSelectProject: (project: PortfolioItem) => void;
 }
 
-const CATEGORIES: VideoCategory[] = ['All', 'YouTube', 'Shorts & Reels', 'Brand & Ads', 'Podcast'];
+const CATEGORIES: VideoCategory[] = ['All', 'YouTube', 'Shorts & Reels', 'Brand & Ads', 'Podcast', 'Messho', 'Flipkart'];
 
 export const PortfolioGallery: React.FC<PortfolioGalleryProps> = ({
   projects,
@@ -105,7 +105,7 @@ export const PortfolioGallery: React.FC<PortfolioGalleryProps> = ({
                 {/* Duration Badge */}
                 <div className="absolute bottom-2.5 right-2.5 bg-black/75 backdrop-blur-xs text-white text-[11px] font-semibold px-2 py-0.5 rounded flex items-center gap-1">
                   <Clock className="w-3 h-3" />
-                  <span>{project.duration}</span>
+                  <span></span>
                 </div>
 
                 {/* Category Pill */}

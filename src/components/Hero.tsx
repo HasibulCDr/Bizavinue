@@ -1,5 +1,5 @@
 import React from 'react';
-import { Play, ArrowDown, Sparkles, Film, Clock, Eye, CheckCircle2 } from 'lucide-react';
+import { ArrowUpRight, ArrowDown, Clock, Eye, CheckCircle2 } from 'lucide-react';
 import { ProfileData } from '../types';
 
 interface HeroProps {
@@ -16,7 +16,7 @@ export const Hero: React.FC<HeroProps> = ({ profile, onWatchReel }) => {
     }
   };
 
-  const handleScrollToContact = (e: React.MouseEvent<HTMLAnchorElement>) => {
+  const handleScrollToContact = (e: React.MouseEvent<HTMLAnchorElement | HTMLButtonElement>) => {
     e.preventDefault();
     const el = document.querySelector('#contact');
     if (el) {
@@ -40,8 +40,7 @@ export const Hero: React.FC<HeroProps> = ({ profile, onWatchReel }) => {
               className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E7EFE6] border border-[#8FA98B]/30 text-sm font-semibold text-[#40563E] mb-5 shadow-2xs"
             >
               <span className="w-2 h-2 rounded-full bg-[#8FA98B] animate-pulse"></span>
-              <span>Hi, I'm {profile.name} 👋</span>
-              <span className="text-xs text-[#5B5B5B] font-normal">• {profile.role}</span>
+              <span>👋 Trusted by 10+ Online Sellers</span>
             </div>
 
             {/* Main Headline */}
@@ -49,9 +48,9 @@ export const Hero: React.FC<HeroProps> = ({ profile, onWatchReel }) => {
               id="hero-headline"
               className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#1E1E1E] tracking-tight leading-[1.15] mb-6"
             >
-              {profile.headlinePart1}{' '}
+              Your Online Business{' '}
               <span className="text-[#8FA98B] relative inline-block">
-                {profile.headlineHighlight}
+                Deserve the Right Support.
                 <svg
                   className="absolute -bottom-1.5 left-0 w-full text-[#8FA98B]/30"
                   viewBox="0 0 250 12"
@@ -71,13 +70,41 @@ export const Hero: React.FC<HeroProps> = ({ profile, onWatchReel }) => {
             {/* Subtext */}
             <p
               id="hero-subtext"
-              className="text-lg sm:text-xl text-[#5B5B5B] leading-relaxed max-w-2xl mb-8 font-normal"
+              className="text-lg sm:text-xl text-[#5B5B5B] leading-relaxed max-w-2xl mb-6 font-normal"
             >
-              {profile.bio}
+              We help new and existing sellers across West Bengal, handle the work behind selling on Meesho, Flipkart, and Amazon.
             </p>
 
+            <div
+              id="hero-trust-strip"
+              className="hero-marketplace-strip"
+              role="list"
+              aria-label="Marketplace platforms"
+            >
+              {[
+                { id: 'meesho', name: 'Meesho', logo: '/assets/meeshoLogo.svg' },
+                { id: 'flipkart', name: 'Flipkart', logo: '/assets/flipkart-logo.svg' },
+                { id: 'amazon', name: 'Amazon', logo: '/assets/amazon-logo.svg' },
+              ].map((marketplace) => (
+                <div
+                  key={marketplace.id}
+                  className={`marketplace-card marketplace-card--${marketplace.id}`}
+                  role="listitem"
+                >
+                  <img
+                    src={marketplace.logo}
+                    alt={`${marketplace.name} logo`}
+                    className="marketplace-card__logo"
+                  />
+                  {marketplace.id === 'flipkart' && (
+                    <span className="marketplace-card__name">{marketplace.name}</span>
+                  )}
+                </div>
+              ))}
+            </div>
+
             {/* Action Buttons */}
-            <div className="flex flex-wrap items-center gap-3.5 mb-10 w-full sm:w-auto">
+            <div className="flex flex-wrap items-center gap-3.5 w-full sm:w-auto">
               <a
                 id="hero-view-work-btn"
                 href="#work"
@@ -88,70 +115,15 @@ export const Hero: React.FC<HeroProps> = ({ profile, onWatchReel }) => {
                 <ArrowDown className="w-4 h-4 transition-transform group-hover:translate-y-0.5" />
               </a>
 
-              <button
+              <a
                 id="hero-watch-reel-btn"
-                onClick={onWatchReel}
+                href="#contact"
+                onClick={handleScrollToContact}
                 className="w-full sm:w-auto px-6 py-3.5 rounded-full bg-white hover:bg-[#E7EFE6]/50 border border-neutral-200 text-[#1E1E1E] text-base font-medium transition-all duration-200 shadow-2xs hover:shadow-xs flex items-center justify-center gap-2.5 group"
               >
-                <span className="w-8 h-8 rounded-full bg-[#E7EFE6] text-[#40563E] flex items-center justify-center transition-transform group-hover:scale-110">
-                  <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
-                </span>
-                <span>Watch Showreel</span>
-              </button>
-            </div>
-
-            {/* Trust Stat Strip */}
-            <div
-              id="hero-trust-strip"
-              className="w-full pt-6 border-t border-neutral-200/70 flex flex-wrap items-center gap-6 sm:gap-10"
-            >
-              <div>
-                <div className="text-2xl font-bold text-[#1E1E1E] flex items-center gap-1">
-                  <span>{profile.videosEdited}+</span>
-                </div>
-                <div className="text-xs font-medium text-[#5B5B5B]">Videos Edited</div>
-              </div>
-
-              <div className="h-8 w-px bg-neutral-200 hidden sm:block" />
-
-              <div>
-                <div className="text-2xl font-bold text-[#1E1E1E] flex items-center gap-1">
-                  <span>{profile.totalViews}</span>
-                </div>
-                <div className="text-xs font-medium text-[#5B5B5B]">Combined Views</div>
-              </div>
-
-              <div className="h-8 w-px bg-neutral-200 hidden sm:block" />
-
-              <div>
-                <div className="text-2xl font-bold text-[#1E1E1E] flex items-center gap-1">
-                  <span>{profile.creatorsWorkedWith}+</span>
-                </div>
-                <div className="text-xs font-medium text-[#5B5B5B]">Creators & Brands</div>
-              </div>
-
-              <div className="h-8 w-px bg-neutral-200 hidden sm:block" />
-
-              <div className="flex items-center gap-2">
-                <div className="flex -space-x-2">
-                  <img
-                    src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=80&q=80"
-                    alt="Creator avatar"
-                    className="w-7 h-7 rounded-full border-2 border-white object-cover"
-                  />
-                  <img
-                    src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=80&q=80"
-                    alt="Creator avatar"
-                    className="w-7 h-7 rounded-full border-2 border-white object-cover"
-                  />
-                  <img
-                    src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=80&q=80"
-                    alt="Creator avatar"
-                    className="w-7 h-7 rounded-full border-2 border-white object-cover"
-                  />
-                </div>
-                <span className="text-xs text-[#5B5B5B] font-medium">Top Retention Edits</span>
-              </div>
+                <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <span>Let's talk</span>
+              </a>
             </div>
           </div>
 
@@ -167,9 +139,9 @@ export const Hero: React.FC<HeroProps> = ({ profile, onWatchReel }) => {
                 className="relative rounded-2xl overflow-hidden bg-white border border-neutral-200/80 shadow-md aspect-[4/5]"
               >
                 <img
-                  src={profile.heroImageUrl || 'https://i.pinimg.com/1200x/05/63/b5/0563b52fbdbc5b3a318da280d04e7292.jpg'}
-                  alt={profile.name}
-                  className="w-full h-full object-cover object-top transition-transform duration-700 hover:scale-103"
+                  src={'/assets/Modern Green Seller Dashboard.png'}
+                  alt="Modern green seller dashboard"
+                  className="w-full h-full object-contain object-center bg-white transition-transform duration-700 hover:scale-[1.02]"
                   loading="eager"
                   referrerPolicy="no-referrer"
                 />
@@ -181,37 +153,51 @@ export const Hero: React.FC<HeroProps> = ({ profile, onWatchReel }) => {
                 <div className="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-md px-3.5 py-2.5 rounded-xl border border-white/40 shadow-sm flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                    <span className="text-xs font-semibold text-[#1E1E1E]">{profile.availability}</span>
+                    <span className="text-xs font-semibold text-[#1E1E1E]">First listing under 1 hour of Account Opening</span>
                   </div>
-                  <span className="text-[11px] font-medium text-[#5B5B5B]">Turnaround: {profile.turnaroundTime}</span>
+                  <button
+                    type="button"
+                    onClick={handleScrollToContact}
+                    className="text-[11px] font-medium text-[#5B5B5B] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8FA98B]"
+                  >
+                    Let's Start
+                  </button>
                 </div>
               </div>
 
               {/* Top-Right Floating Badge: Years Editing */}
               <div
                 id="hero-floating-badge-1"
-                className="absolute -top-4 -right-4 sm:-right-6 bg-white rounded-2xl p-3.5 shadow-md border border-[#E7EFE6] flex items-center gap-3 animate-in fade-in zoom-in duration-300"
+                className="absolute -top-7 right-0 sm:-right-6 bg-white rounded-2xl p-3.5 shadow-md border border-[#E7EFE6] flex items-center gap-3 animate-in fade-in zoom-in duration-300"
               >
-                <div className="w-10 h-10 rounded-xl bg-[#E7EFE6] text-[#40563E] flex items-center justify-center">
-                  <Film className="w-5 h-5 text-[#8FA98B]" />
+                <div className="w-10 h-10 rounded-xl bg-[#E7EFE6] flex items-center justify-center">
+                  <img
+                    src="/assets/hero-badge-icon.png"
+                    alt=""
+                    className="w-6 h-6 object-contain"
+                  />
                 </div>
                 <div>
-                  <div className="text-sm font-bold text-[#1E1E1E]">{profile.experienceYears}+ Years Editing</div>
-                  <div className="text-xs text-[#5B5B5B]">Pro NLE & Colorist</div>
+                  <div className="text-sm font-bold text-[#1E1E1E]">4.8+</div>
+                  <div className="text-xs text-[#5B5B5B]">3193 Reviews</div>
                 </div>
               </div>
 
               {/* Bottom-Left Floating Badge: Retention Metric */}
               <div
                 id="hero-floating-badge-2"
-                className="absolute -bottom-15 -left-20 sm:-left-6 bg-white rounded-2xl p-3.5 shadow-md border border-[#E7EFE6] flex items-center gap-3"
+                className="absolute -bottom-12 left-0 sm:-left-6 bg-white rounded-2xl p-3.5 shadow-md border border-[#E7EFE6] flex items-center gap-3"
               >
-                <div className="w-10 h-10 rounded-xl bg-[#E7EFE6] text-[#40563E] flex items-center justify-center">
-                  <Sparkles className="w-5 h-5 text-[#8FA98B]" />
+                <div className="w-10 h-10 rounded-xl bg-[#E7EFE6] flex items-center justify-center">
+                  <img
+                    src="/assets/order-icon.png"
+                    alt=""
+                    className="w-6 h-6 object-contain"
+                  />
                 </div>
                 <div>
-                  <div className="text-sm font-bold text-[#1E1E1E]">High-Retention Pacing</div>
-                  <div className="text-xs text-[#5B5B5B]">Hook & Loop Optimization</div>
+                  <div className="text-sm font-bold text-[#1E1E1E]">New Orders</div>
+                  <div className="text-xs text-[#5B5B5B]">Girls Regular Frok - ₹349</div>
                 </div>
               </div>
 
